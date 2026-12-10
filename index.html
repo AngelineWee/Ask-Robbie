@@ -446,12 +446,28 @@ const faqs = [
 ];
 
 
+
 function addMessage(text, type) {
   const messages = document.getElementById("messages");
   const div = document.createElement("div");
 
   div.className = "message " + type;
-  div.textContent = text;
+
+  // Convert website addresses into clickable links
+  const parts = text.split(/(https?:\/\/[^\s]+)/g);
+
+  parts.forEach(part => {
+    if (/^https?:\/\//.test(part)) {
+      const link = document.createElement("a");
+      link.href = part.replace(/[.,!?;]+$/, "");
+      link.textContent = part;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      div.appendChild(link);
+    } else {
+      div.appendChild(document.createTextNode(part));
+    }
+  });
 
   messages.appendChild(div);
   messages.scrollTop = messages.scrollHeight;
