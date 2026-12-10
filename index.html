@@ -227,48 +227,123 @@ input {
 // Replace these with verified school information
 // before publishing to parents.
 
+
 const faqs = [
   {
-    keywords: ["school hours", "school start", "reporting time", "start school"],
-    answer: "Thank you for your question! Please refer to the latest official school handbook or contact the General Office to confirm the school's reporting and dismissal times."
+    keywords: [
+      "school hours", "school timing", "school start",
+      "school end", "reporting time", "dismissal time",
+      "what time", "start school", "end school"
+    ],
+    answer: "Northshore Primary School's reporting time is 7.30am and dismissal time is 1.30pm, Monday to Friday.\n\nFor details, visit:\nhttps://www.northshorepri.moe.edu.sg/information/school-hours/"
   },
   {
-    keywords: ["absence", "absent", "sick", "unwell", "medical certificate"],
-    answer: "If your child is unwell or unable to attend school, please follow the school's official absence reporting procedure. Contact the General Office if you need assistance."
+    keywords: [
+      "absence", "absent", "sick", "unwell",
+      "medical certificate", "mc", "child is sick",
+      "cannot attend", "not coming to school"
+    ],
+    answer: "If your child is absent from school, the absence must be supported by a medical certificate from a doctor registered with the Singapore Medical Council.\n\nFor the school's attendance rules, visit:\nhttps://www.northshorepri.moe.edu.sg/information/rules-and-regulations/\n\nFor clarification on reporting an absence, please contact the General Office at 6202 6490."
   },
   {
-    keywords: ["cca", "co curricular", "activities"],
-    answer: "Northshore Primary offers Co-Curricular Activities (CCAs) to support students' holistic development. Please refer to the school's latest CCA information for the available activities and registration details."
+    keywords: [
+      "late", "late coming", "latecoming",
+      "punctual", "arrive late", "tardy"
+    ],
+    answer: "Students who reach school after 7.30am are considered late. Parents will be informed after three incidents of late-coming. From the fourth incident onwards, the students' names will be recorded and submitted to the School Leaders. Regular late-coming may affect the student's conduct grade.\n\nPlease refer to the school's rules:\nhttps://www.northshorepri.moe.edu.sg/information/rules-and-regulations/"
   },
   {
-    keywords: ["programme", "programmes", "alp", "llp", "school activities"],
-    answer: "Northshore Primary provides various learning programmes and enrichment opportunities to develop students' interests, strengths and abilities. Please refer to the school's official website for details."
+    keywords: [
+      "cca", "co curricular", "co-curricular",
+      "activities", "sports", "clubs",
+      "which cca", "available cca"
+    ],
+    answer: "Northshore Primary School offers 13 CCAs across four groups:\n\nPhysical Sports: Badminton, Basketball (Boys), Basketball (Girls), Modular Sports, Track & Field and Wushu.\n\nVisual and Performing Arts: Choir, Modern Dance, String Ensemble and Visual Arts Club.\n\nUniformed Groups: Scouts (Boys & Girls).\n\nClubs & Societies: Green Club and Media & STEM Club.\n\nFor more information and CCA timelines, visit:\nhttps://www.northshorepri.moe.edu.sg/departments/co-curricular-activities-cca/cca/"
   },
   {
-    keywords: ["volunteer", "parent support group", "parent partnership", "psg"],
-    answer: "Parents who are interested in supporting school activities may enquire about opportunities through the school's Parent Partnership Committee. Please contact the school for further information."
+    keywords: [
+      "parent volunteer", "volunteer", "parent support group",
+      "parent partnership", "psg", "help school",
+      "support school activities"
+    ],
+    answer: "Parents who are interested in volunteering or supporting school activities may contact the school to enquire about available opportunities.\n\nGeneral Office: 6202 6490\nEmail: northshore_ps@moe.edu.sg\n\nWebsite:\nhttps://www.northshorepri.moe.edu.sg/contact-us/"
   },
   {
-    keywords: ["contact", "telephone", "phone number", "general office", "email"],
-    answer: "For school enquiries, please refer to the official Northshore Primary School website for the latest General Office contact details."
+    keywords: [
+      "contact", "telephone", "phone number",
+      "general office", "email address",
+      "school address", "where is the school"
+    ],
+    answer: "You may contact Northshore Primary School using the details below:\n\nTelephone: 6202 6490\nEmail: northshore_ps@moe.edu.sg\nAddress: 30 Northshore Drive, Singapore 828671\n\nGeneral Office operating hours:\nMonday to Friday, 8.00am–4.00pm.\nClosed on weekends and public holidays.\n\nFor details, visit:\nhttps://www.northshorepri.moe.edu.sg/contact-us/"
   },
   {
-    keywords: ["uniform", "school attire", "school shoes"],
-    answer: "Please refer to the school's student handbook for the official school uniform and attire guidelines."
+    keywords: [
+      "emergency", "urgent", "contact my child",
+      "reach my child", "emergency contact"
+    ],
+    answer: "If you need to contact your child urgently during school hours, please call the General Office at 6202 6490.\n\nThe school's published emergency contact number is 8907 0483.\n\nFor other enquiries, visit:\nhttps://www.northshorepri.moe.edu.sg/contact-us/"
   },
   {
-    keywords: ["homework", "assignments"],
-    answer: "For homework-related matters, please refer to the instructions provided by your child's teachers. You may contact the Form Teacher if you require clarification."
+    keywords: [
+      "uniform", "school attire", "school shoes",
+      "white socks", "black shoes", "hair",
+      "grooming", "school clothes"
+    ],
+    answer: "Students are expected to wear the prescribed school uniform neatly and with pride. The school uniform consists of the school T-shirt and school skirt or shorts. PE shorts are worn only on days with PAL and/or PE lessons. Students should wear full black shoes and plain white socks or socks with the Northshore label.\n\nPlease refer to the full attire and grooming guidelines:\nhttps://www.northshorepri.moe.edu.sg/information/rules-and-regulations/"
   },
   {
-    keywords: ["school bus", "transport", "bus"],
-    answer: "For school bus arrangements and transport enquiries, please contact the school or your transport provider through the official channels."
+    keywords: [
+      "parents gateway", "parent gateway", "pg app",
+      "school letters", "school letter",
+      "receive letters", "notifications", "consent form"
+    ],
+    answer: "Northshore Primary School uses the Parents Gateway mobile app to send letters to parents. Parents who are unable to access Parents Gateway will continue to receive updates through hardcopy letters or email.\n\nFor setup instructions, visit:\nhttps://www.northshorepri.moe.edu.sg/information/letter-to-parents/"
   },
   {
-    keywords: ["late", "late coming", "tardy"],
-    answer: "Please refer to the school's attendance guidelines for the procedures regarding late-coming. Contact the General Office if you need clarification."
+    keywords: [
+      "school bus", "bus transport", "transport operator",
+      "bus operator", "school transport"
+    ],
+    answer: "The school's appointed school bus operator is Rui Feng Chartered Pte Ltd.\n\nContact: 9693 0956\nEmail: northshore_pri@ruifeng.com.sg\n\nFor further information, visit:\nhttps://www.northshorepri.moe.edu.sg/information/service-providers/"
+  },
+  {
+    keywords: [
+      "student care", "kcare", "after school care",
+      "school care", "ymca"
+    ],
+    answer: "Northshore Primary School's Student Care and KCare services are provided by YMCA of Singapore.\n\nStudent Care: 6592 0776\nKCare: 6592 0783\nStudent Care email: nsscc@ymca.edu.sg\nKCare email: nskcc@ymca.edu.sg\n\nFor details, visit:\nhttps://www.northshorepri.moe.edu.sg/information/service-providers/"
+  },
+  {
+    keywords: [
+      "homework", "assignments", "school work",
+      "incomplete work", "homework help"
+    ],
+    answer: "For questions about your child's homework or assignments, please contact your child's Form Teacher through the school's established communication channels."
+  },
+  {
+    keywords: [
+      "sls", "student learning space",
+      "sls login", "sls password", "cannot log in",
+      "login problem", "learning space"
+    ],
+    answer: "The Singapore Student Learning Space (SLS) is an online learning platform used by students.\n\nFor SLS technical assistance:\nEmail: helpdesk@sls.ufinity.com\nTelephone: 6702 6513\n\nYou may also refer to the school's student resources:\nhttps://www.northshorepri.moe.edu.sg/information/for-students/"
+  },
+  {
+    keywords: [
+      "school calendar", "important dates",
+      "school events", "event dates", "term dates"
+    ],
+    answer: "You can refer to the official Northshore Primary School calendar for school events and important dates:\nhttps://www.northshorepri.moe.edu.sg/calendar/\n\nPlease check the calendar regularly for updates."
+  },
+  {
+    keywords: [
+      "canteen", "food", "food menu",
+      "school meals", "canteen menu"
+    ],
+    answer: "You can find information about the school canteen and its menu on the official school website:\nhttps://www.northshorepri.moe.edu.sg/information/"
   }
 ];
+
 
 function addMessage(text, type) {
   const messages = document.getElementById("messages");
