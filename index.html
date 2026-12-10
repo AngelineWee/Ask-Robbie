@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask Northshore</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef4f7;
+  color: #263746;
+}
+
+.header {
+  background: #123b56;
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 38px;
+}
+
+.header h1 {
+  margin: 8px 0;
+  font-size: 27px;
+}
+
+.header p {
+  margin: 5px 0;
+  color: #d5e8f2;
+}
+
+.container {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.chatbox {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px #00000012;
+}
+
+.welcome {
+  padding: 22px;
+  background: #dff0f3;
+  line-height: 1.6;
+}
+
+.welcome strong {
+  color: #123b56;
+}
+
+.suggestions {
+  padding: 15px 20px;
+}
+
+.suggestions p {
+  font-size: 13px;
+  font-weight: bold;
+  color: #607d8b;
+}
+
+.suggestion-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.suggestion-list button {
+  border: 1px solid #b7d4df;
+  background: #f5fafc;
+  color: #164e70;
+  border-radius: 20px;
+  padding: 10px 13px;
+  cursor: pointer;
+}
+
+.suggestion-list button:hover {
+  background: #dff0f3;
+}
+
+.messages {
+  padding: 20px;
+  height: 330px;
+  overflow-y: auto;
+  border-top: 1px solid #e5edf0;
+  border-bottom: 1px solid #e5edf0;
+}
+
+.message {
+  padding: 12px 15px;
+  border-radius: 13px;
+  margin-bottom: 12px;
+  max-width: 88%;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bot {
+  background: #edf5f7;
+  margin-right: auto;
+}
+
+.user {
+  background: #164e70;
+  color: white;
+  margin-left: auto;
+}
+
+.input-area {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #cbd9df;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.send {
+  background: #164e70;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.send:hover {
+  background: #267a9a;
+}
+
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: #70838d;
+  padding: 18px;
+  line-height: 1.6;
+}
+
+@media(max-width: 480px) {
+  .container { margin: 12px auto; }
+  .header h1 { font-size: 23px; }
+  .messages { height: 360px; }
+  .send { padding: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="logo">🎓</div>
+  <h1>Ask Northshore</h1>
+  <p>Your School Information Assistant</p>
+  <p>Northshore Primary School</p>
+</header>
+
+<main class="container">
+  <section class="chatbox">
+
+    <div class="welcome">
+      <strong>Hello! Welcome to Northshore Primary! 👋</strong>
+      <br>
+      I'm Ask Northshore, your school information assistant.
+      How may I help you today?
+    </div>
+
+    <div class="suggestions">
+      <p>WHAT WOULD YOU LIKE TO KNOW?</p>
+      <div class="suggestion-list">
+        <button onclick="ask('What are the school hours?')">School hours</button>
+        <button onclick="ask('How do I report my child's absence?')">Absence</button>
+        <button onclick="ask('What CCAs are available?')">CCA</button>
+        <button onclick="ask('What school programmes are offered?')">Programmes</button>
+        <button onclick="ask('How can I volunteer?')">Parent volunteering</button>
+        <button onclick="ask('How can I contact the school?')">Contact school</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages" aria-live="polite">
+      <div class="message bot">
+        You can type your question below or select one of the suggested topics above. 😊
+      </div>
+    </div>
+
+    <form class="input-area" id="chatForm">
+      <input
+        id="question"
+        type="text"
+        placeholder="Type your question here..."
+        aria-label="Your question"
+        autocomplete="off"
+        required
+      >
+      <button class="send" type="submit">Send</button>
+    </form>
+
+  </section>
+
+  <div class="footer">
+    Ask Northshore | Northshore Primary School
+    <br>
+    This prototype provides general information only.
+    Please contact the school for confirmation of official
+    procedures and individual matters.
+  </div>
+</main>
+
+<script>
+
+// ILLUSTRATIVE FAQ ANSWERS
+// Replace these with verified school information
+// before publishing to parents.
+
+const faqs = [
+  {
+    keywords: ["school hours", "school start", "reporting time", "start school"],
+    answer: "Thank you for your question! Please refer to the latest official school handbook or contact the General Office to confirm the school's reporting and dismissal times."
+  },
+  {
+    keywords: ["absence", "absent", "sick", "unwell", "medical certificate"],
+    answer: "If your child is unwell or unable to attend school, please follow the school's official absence reporting procedure. Contact the General Office if you need assistance."
+  },
+  {
+    keywords: ["cca", "co curricular", "activities"],
+    answer: "Northshore Primary offers Co-Curricular Activities (CCAs) to support students' holistic development. Please refer to the school's latest CCA information for the available activities and registration details."
+  },
+  {
+    keywords: ["programme", "programmes", "alp", "llp", "school activities"],
+    answer: "Northshore Primary provides various learning programmes and enrichment opportunities to develop students' interests, strengths and abilities. Please refer to the school's official website for details."
+  },
+  {
+    keywords: ["volunteer", "parent support group", "parent partnership", "psg"],
+    answer: "Parents who are interested in supporting school activities may enquire about opportunities through the school's Parent Partnership Committee. Please contact the school for further information."
+  },
+  {
+    keywords: ["contact", "telephone", "phone number", "general office", "email"],
+    answer: "For school enquiries, please refer to the official Northshore Primary School website for the latest General Office contact details."
+  },
+  {
+    keywords: ["uniform", "school attire", "school shoes"],
+    answer: "Please refer to the school's student handbook for the official school uniform and attire guidelines."
+  },
+  {
+    keywords: ["homework", "assignments"],
+    answer: "For homework-related matters, please refer to the instructions provided by your child's teachers. You may contact the Form Teacher if you require clarification."
+  },
+  {
+    keywords: ["school bus", "transport", "bus"],
+    answer: "For school bus arrangements and transport enquiries, please contact the school or your transport provider through the official channels."
+  },
+  {
+    keywords: ["late", "late coming", "tardy"],
+    answer: "Please refer to the school's attendance guidelines for the procedures regarding late-coming. Contact the General Office if you need clarification."
+  }
+];
+
+function addMessage(text, type) {
+  const messages = document.getElementById("messages");
+  const div = document.createElement("div");
+
+  div.className = "message " + type;
+  div.textContent = text;
+
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function findAnswer(question) {
+  const q = question.toLowerCase();
+
+  // Do not answer requests for private student information
+  const sensitive = [
+    "another student",
+    "other student's",
+    "student address",
+    "parent's phone",
+    "student phone",
+    "class list",
+    "student results"
+  ];
+
+  if (sensitive.some(word => q.includes(word))) {
+    return "I'm sorry, but I cannot provide private information about students or families. Please contact the school directly if you need assistance.";
+  }
+
+  for (const faq of faqs) {
+    if (faq.keywords.some(word => q.includes(word))) {
+      return faq.answer;
+    }
+  }
+
+  return "Thank you for your enquiry. I don't have a confirmed answer to this question yet. Please contact Northshore Primary School's General Office or the relevant Form Teacher for assistance.";
+}
+
+function ask(question) {
+  const cleanQuestion = question.trim();
+
+  if (!cleanQuestion) return;
+
+  addMessage(cleanQuestion, "user");
+
+  const answer = findAnswer(cleanQuestion);
+
+  setTimeout(() => {
+    addMessage(answer, "bot");
+  }, 300);
+}
+
+document.getElementById("chatForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const input = document.getElementById("question");
+  ask(input.value);
+  input.value = "";
+  input.focus();
+});
+
+</script>
+
+</body>
+</html>
