@@ -330,14 +330,29 @@ const faqs = [
   },
   {
     keywords: [
-      "programme", "programmes", "school programme",
-      "school programmes", "learning programmes",
-      "alp", "applied learning",
-      "llp", "learning for life",
-      "imagineers", "imaginEErs",
-      "oce@n", "outdoor education",
-      "sustainability", "stem",
-      "what programmes", "what activities"
+       "programme", "programmes",
+  "school programme", "school programmes",
+  "learning programmes", "enrichment",
+  "enrichment programmes",
+  "what programmes", "which programmes",
+  "school activities", "activities offered",
+  "what activities", "activities available",
+  "what will my child learn",
+  "what does my child learn",
+  "what will students learn",
+  "what do students learn",
+  "learning experiences",
+  "learning opportunities",
+  "holistic development",
+  "applied learning", "alp",
+  "imagineers", "imagineer",
+  "imaginEErs",
+  "learning for life", "llp",
+  "oce@n", "oce",
+  "outdoor education",
+  "environmental sustainability",
+  "stem", "coding", "game design"
+    "what programmes", "what activities"
     ],
     answer: "Northshore Primary School offers a range of programmes to develop students holistically.\n\n1. Applied Learning Programme (ALP) – imaginEErs: Students participate in hands-on STEM activities, game design, coding and creative problem-solving.\n\nFind out more:\nhttps://www.northshorepri.moe.edu.sg/departments/applied-learning-programme-alp/\n\n2. Learning for Life Programme (LLP) – OCE@N (Outdoor Education and Caring for our Environment @ Northshore): Students develop character, environmental awareness and a sense of responsibility through outdoor education and sustainability experiences.\n\nFind out more:\nhttps://www.northshorepri.moe.edu.sg/departments/learning-for-life-programme-llp/\n\nYou can also explore the school's curriculum and other departmental programmes here:\nhttps://www.northshorepri.moe.edu.sg/departments/"
   },
@@ -370,32 +385,47 @@ function addMessage(text, type) {
   messages.scrollTop = messages.scrollHeight;
 }
 
-function findAnswer(question) {
-  const q = question.toLowerCase();
 
-  // Do not answer requests for private student information
+function findAnswer(question) {
+  const q = question
+    .toLowerCase()
+    .replace(/[^\w\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Protect private student and family information
   const sensitive = [
     "another student",
-    "other student's",
+    "other student",
     "student address",
-    "parent's phone",
+    "parent phone",
     "student phone",
     "class list",
-    "student results"
+    "student results",
+    "student personal information"
   ];
 
   if (sensitive.some(word => q.includes(word))) {
     return "I'm sorry, but I cannot provide private information about students or families. Please contact the school directly if you need assistance.";
   }
 
+  // Match complete keyword phrases
   for (const faq of faqs) {
-    if (faq.keywords.some(word => q.includes(word))) {
+    if (faq.keywords.some(word => {
+      const keyword = word.toLowerCase()
+        .replace(/[^\w\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+      return q.includes(keyword);
+    })) {
       return faq.answer;
     }
   }
 
-  return "Thank you for your enquiry. I don't have a confirmed answer to this question yet. Please contact Northshore Primary School's General Office or the relevant Form Teacher for assistance.";
+  return "Thank you for your enquiry! I don't have a confirmed answer to this question yet. You may explore the official Northshore Primary School website at https://www.northshorepri.moe.edu.sg/ or contact the General Office at 6202 6490 for assistance.";
 }
+
 
 function ask(question) {
   const cleanQuestion = question.trim();
