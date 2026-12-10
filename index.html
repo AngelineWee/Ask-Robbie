@@ -190,17 +190,46 @@ input {
    What would you like to know today? Let's explore together!  
     </div>
 
-    <div class="suggestions">
-      <p>WHAT WOULD YOU LIKE TO KNOW?</p>
-      <div class="suggestion-list">
-        <button onclick="ask('What are the school hours?')">School hours</button>
-<button type="button" onclick="ask(&quot;How do I report my child&#39;s absence?&quot;)">Absence</button>
-        <button onclick="ask('What CCAs are available?')">CCA</button>
-        <button onclick="ask('What school programmes are offered?')">Programmes</button>
-        <button onclick="ask('How can I volunteer?')">Parent volunteering</button>
-        <button onclick="ask('How can I contact the school?')">Contact school</button>
-      </div>
-    </div>
+  
+<div class="suggestions">
+  <p>WHAT WOULD YOU LIKE TO KNOW?</p>
+  <div class="suggestion-list">
+
+    <button onclick="ask('What are the school hours?')">
+      🕒 School Hours
+    </button>
+
+    <button onclick="ask('Tell me about Northshore Primary School.')">
+      🏫 School Introduction
+    </button>
+
+    <button onclick="ask('Tell me about student development.')">
+      🌱 Student Development
+    </button>
+
+    <button onclick="ask('What school programmes are offered?')">
+      📚 Programmes
+    </button>
+
+    <button onclick="ask('What are the academic departments in the school?')">
+      📖 Academic Departments
+    </button>
+
+    <button onclick="ask('What CCAs are available?')">
+      🏀 CCA
+    </button>
+
+    <button onclick="ask(&quot;How do I report my child's absence?&quot;)">
+      📝 Absence
+    </button>
+
+    <button onclick="ask('How can I contact the school?')">
+      ☎️ Contact School
+    </button>
+
+  </div>
+</div>
+
 
     <div class="messages" id="messages" aria-live="polite">
       <div class="message bot">
